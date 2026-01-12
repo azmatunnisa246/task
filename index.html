@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let items = []
+        let prices = []
+        let total = 0;
+        let again;
+
+
+        do {
+            let = item = prompt("Enter item name");
+            let = price = Number(prompt("Enter item price"));
+            total += price;
+            again = prompt("Do you want to add another items?(yes/no)").toLowerCase();
+            items.push(item);
+            prices.push(price);
+        }
+        while (again === "yes") {
+            document.write("Grocery items <br>")
+            for (let i = 0; i <= items.length; i++) {
+                document.write((i + 1) + "." + items[i] + "-Rs" + prices[i] + "<br>");
+            }
+        }
+        if (total > 100) {
+            let discount = total * 0.1;
+            finalamount = total - discount;
+            document.write("discount -Rs " + discount + "<br>");
+            document.write("final amount -Rs " + finalamount + "<br>");
+
+        }
+        else {
+            document.write("total  -Rs " + total + "<br>");
+
+
+        }
+
+
+    </script>
+
+
+
+
+
+
+
+</body>
+
+</html>

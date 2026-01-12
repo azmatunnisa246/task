@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Box Events Example</title>
+  <style>
+    #box {
+      width: 150px;
+      height: 150px;
+      background-color: skyblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      margin-top: 20px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Box Events</h2>
+  <p>Try clicking, double-clicking, or hovering over the box 👇</p>
+
+  <div id="box">Box</div>
+
+  <script>
+    const box = document.getElementById("box");
+
+    // 🖱️ Mouse click event
+    box.addEventListener("click", function() {
+      box.style.backgroundColor = "lightgreen";
+      box.innerText = "Clicked!";
+    });
+
+    // 🖱️ Double click event
+    box.addEventListener("dblclick", function() {
+      box.style.backgroundColor = "orange";
+      box.innerText = "Double Clicked!";
+    });
+
+    // 🖱️ Mouse over event
+    box.addEventListener("mouseover", function() {
+      box.style.transform = "scale(1.1)";
+      box.style.backgroundColor = "pink";
+    });
+
+    // 🖱️ Mouse out event
+    box.addEventListener("mouseout", function() {
+      box.style.transform = "scale(1)";
+      box.style.backgroundColor = "skyblue";
+      box.innerText = "Box";
+    });
+
+    // 🎹 Keyboard event (press any key when box is focused)
+    box.setAttribute("tabindex", "0"); // box ko focusable banata hai
+    box.addEventListener("keydown", function(event) {
+      box.style.backgroundColor = "purple";
+      box.innerText = `Key: ${event.key}`;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="myButton">Click Me!</button>
+    <p id="message"></p>
+    <h3 id="hoverText">Hover over me!</h3>
+    <input type="text" id="nameInput" placeholder="Type something...">
+<p id="output"></p>
+<p id="text1">Double-click or right-click me!</p>
+    <script>
+
+        const button = document.getElementById("myButton");
+
+
+        button.addEventListener("click", function () {
+            document.getElementById("message").innerText = "Button clicked!";
+        });
+        const text = document.getElementById("hoverText");
+
+        text.addEventListener("mouseover", function () {
+            text.style.color = "red";
+        });
+
+        text.addEventListener("mouseout", function () {
+            text.style.color = "black";
+        });
+         const input = document.getElementById("nameInput");
+  const output = document.getElementById("output");
+
+  input.addEventListener("keyup", function(event) {
+    output.innerText = "You typed: " + event.target.value;
+  });
+  const text1 = document.getElementById("text1");
+
+  text1.addEventListener("dblclick", function() {
+    text1.style.color = "green";
+    text1.innerText = "You double-clicked!";
+  });
+
+  text1.addEventListener("contextmenu", function(event) {
+    event.preventDefault();
+    alert("Right click detected!");
+  });
+    </script>
+    <input type="text" id="inputBox" placeholder="Press any key">
+<p id="log"></p>
+
+<script>
+  const inputBox = document.getElementById("inputBox");
+  const log = document.getElementById("log");
+
+  inputBox.addEventListener("keydown", (e) => {
+    log.innerText = `Key down: ${e.key}`;
+  });
+
+  inputBox.addEventListener("keypress", (e) => {
+    console.log(`Key press: ${e.key}`);
+  });
+
+  inputBox.addEventListener("keyup", (e) => {
+    log.innerText = `Key up: ${e.key}`;
+  });
+</script>
+<form id="myForm">
+  <input type="text" id="username" placeholder="Enter your name">
+  <button type="submit">Submit</button>
+</form>
+<p id="result"></p>
+
+<script>
+  const form = document.getElementById("myForm");
+  const username = document.getElementById("username");
+  const result = document.getElementById("result");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); 
+    result.innerText = `Hello, ${username.value}!`;
+  });
+
+  username.addEventListener("change", () => {
+    console.log("Input changed!");
+  });
+</script>
+
+
+
+</body>
+
+</html>
